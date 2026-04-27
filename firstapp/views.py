@@ -1,0 +1,46 @@
+from django.shortcuts import render
+from firstapp.models import *
+# Create your views here.
+
+# home
+def home(request):
+    return render(request,"index.html")
+
+# about
+def about(request):
+    return render(request,"about.html")
+
+# contact
+def Dashboard(request):
+    return render(request,"Dashboard.html")
+
+# services
+def services(request):
+    return render(request,"services.html")
+
+# courses
+def courses(request):
+    if request.method == "GET":
+        print(request.GET)
+        course_data=Course.objects.all()
+        print(course_data)
+        return render(request,"courses.html",{"course_data":course_data})
+
+    elif request.method == "POST":
+        print(request.POST)
+    return render(request,"courses.html")
+
+# registration
+def registration(request):
+    return render(request,"registration.html")
+
+# login
+def login(request):
+    return render(request,"login.html")
+# detailedview
+def detailedview(request):
+    return render(request,"detailedview.html")
+
+# calendar
+def calendar(request):    
+    return render(request,"calendar.html")

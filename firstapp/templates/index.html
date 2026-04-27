@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+        <style type="text/tailwindcss">
+           
+            </style>
+
+    <title>Home Page</title>
+    
+</head>
+<body class="container-wide">
+
+    <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+<nav class="relative bg-gray-900 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10">
+  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+    <div class="relative flex h-16 items-center justify-between">
+      <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+        <!-- Mobile menu button-->
+        <button type="button" command="--toggle" commandfor="mobile-menu" class="relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
+          <span class="absolute -inset-0.5"></span>
+          <span class="sr-only">Open main menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 in-aria-expanded:hidden">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 not-in-aria-expanded:hidden">
+            <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+        <div class="flex shrink-0 items-center">
+          <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="Your Company" class="h-8 w-auto" />
+        </div>
+        <div class="hidden sm:ml-6 sm:block">
+          <div class="flex space-x-4">
+            <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
+            <a href="/" aria-current="page" class="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">Home</a>
+            <a href="/Dashboard" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Dashboard</a>
+            <a href="/courses"  class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Course</a>
+            <a href="/services" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Services</a>
+            <a href="/about"    class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">About</a>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+        <button type="button" class="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
+          <span class="absolute -inset-1.5"></span>
+          <span class="sr-only">View notifications</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+            <path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <!-- Profile dropdown -->
+        <el-dropdown class="relative ml-3">
+          <button class="relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+            <span class="absolute -inset-1.5"></span>
+            <span class="sr-only">Open user menu</span>
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="" class="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10" />
+          </button>
+
+          <el-menu anchor="bottom end" popover class="w-48 origin-top-right rounded-md bg-gray-800 py-1 outline -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden">Your profile</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden">Settings</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden">Sign out</a>
+          </el-menu>
+        </el-dropdown>
+      </div>
+    </div>
+  </div>
+
+  <el-disclosure id="mobile-menu" hidden class="block sm:hidden">
+    <div class="space-y-1 px-2 pt-2 pb-3">
+      <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
+      <a href="/" aria-current="page" class="block rounded-md bg-gray-950/50 px-3 py-2 text-base font-medium text-white">Dashboard</a>
+      <a href="/courses" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">courses</a>
+      <a href="/services" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Services</a>
+      <a href="/about" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">About</a>
+      
+
+    </div>
+  </el-disclosure>
+</nav>
+
+{% block content %}
+     <!-- <h1 class="text-3xl font-bold underline">
+      Hello world!
+    </h1> -->
+
+    <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+ 
+<div class="bg-gray-900 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <dl class="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
+      
+      <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-400">Active Students Learning</dt>
+        <dd class="order-first text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <span class="js-counter" data-target="150">0</span>+
+        </dd>
+      </div>
+
+      <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-400">Guided Projects & Labs</dt>
+        <dd class="order-first text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <span class="js-counter" data-target="10">0</span>+
+        </dd>
+      </div>
+
+      <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-400">Average Student Rating</dt>
+        <dd class="order-first text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <span class="js-counter" data-target="4.5">0</span>/5
+        </dd>
+      </div>
+
+    </dl>
+  </div>
+</div>
+
+<script>
+/**
+ * Updated Counter Animation
+ * Handles decimal points for ratings (like 4.9)
+ */
+(function() {
+  const animateCount = (el) => {
+    const target = parseFloat(el.getAttribute('data-target'));
+    const isDecimal = el.getAttribute('data-target').includes('.');
+    const duration = 1500; 
+    let startTimestamp = null;
+
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      
+      let current = easeOut * target;
+      
+      // Formatting based on whether it's a whole number or decimal
+      el.innerText = isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString();
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  };
+
+  const observerOptions = { threshold: 0.5 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.js-counter').forEach(counter => observer.observe(counter));
+})();
+</script>
+
+<div class="overflow-hidden bg-gray-900 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
+      <div class="lg:pt-4 lg:pr-8">
+        <div class="lg:max-w-lg">
+          <h2 class="text-base/7 font-semibold text-indigo-400">Master Modern Tech</h2>
+          <p class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-white sm:text-5xl">Level up your career</p>
+          <p class="mt-6 text-lg/8 text-gray-300">From writing your first line of Python to deploying production-grade data pipelines on AWS. Get hands-on training designed for the real world.</p>
+          <dl class="mt-10 max-w-xl space-y-8 text-base/7 text-gray-400 lg:max-w-none">
+            <div class="relative pl-9">
+              <dt class="inline font-semibold text-white">
+                <svg class="absolute top-1 left-1 size-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M6.21 6.77a.75.75 0 011.06.02L10.5 10.064 13.73 6.79a.75.75 0 111.04 1.08l-3.75 3.5a.75.75 0 01-1.04 0l-3.75-3.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  <path d="M4.25 2A2.25 2.25 0 002 4.25v11.5A2.25 2.25 0 004.25 18h11.5A2.25 2.25 0 0018 15.75V4.25A2.25 2.25 0 0015.75 2H4.25zm0 1.5h11.5a.75.75 0 01.75.75v11.5a.75.75 0 01-.75.75H4.25a.75.75 0 01-.75-.75V4.25a.75.75 0 01.75-.75z" />
+                </svg>
+                Python & Data Science.
+              </dt>
+              <dd class="inline">Master Python fundamentals and move into advanced libraries like Pandas, Scikit-Learn, and TensorFlow for predictive modeling.</dd>
+            </div>
+            <div class="relative pl-9">
+              <dt class="inline font-semibold text-white">
+                <svg class="absolute top-1 left-1 size-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M2 4.75C2 3.784 2.784 3 3.75 3h12.5c.966 0 1.75.784 1.75 1.75v1.5A1.75 1.75 0 0116.25 8H3.75A1.75 1.75 0 012 6.25v-1.5zM2 10.75c0-.966.784-1.75 1.75-1.75h12.5c.966 0 1.75.784 1.75 1.75v1.5a1.75 1.75 0 01-1.75 1.75H3.75A1.75 1.75 0 012 12.25v-1.5zM3.75 15a1.75 1.75 0 00-1.75 1.75v.5c0 .414.336.75.75.75h14.5a.75.75 0 00.75-.75v-.5A1.75 1.75 0 0016.25 15H3.75z" />
+                </svg>
+                Data Engineering.
+              </dt>
+              <dd class="inline">Build robust ETL pipelines, learn SQL at scale, and manage big data using Spark and modern orchestration tools.</dd>
+            </div>
+            <div class="relative pl-9">
+              <dt class="inline font-semibold text-white">
+                <svg class="absolute top-1 left-1 size-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M1 12.5A4.5 4.5 0 0 1 5.5 8c.135 0 .27.006.403.018a7 7 0 0 1 12.965-3.044 4.5 4.5 0 0 1-1.368 8.81L5.5 13.784A4.5 4.5 0 0 1 1 12.5z" />
+                </svg>
+                AWS Cloud Mastery.
+              </dt>
+              <dd class="inline">Architect scalable solutions using EC2, S3, Lambda, and Redshift. Prepare for AWS certifications with project-based learning.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+          <img width="2432" height="1442" src="{%static 'technology.png' %}"  alt="Course Dashboard Preview" class="w-3xl max-w-none rounded-xl shadow-xl ring-1 ring-white/10 sm:w-228 md:-ml-4 lg:-ml-0" />
+   </div>
+  </div>
+</div>
+
+<div class="bg-gray-900 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl lg:mx-0">
+      <h2 class="text-4xl font-semibold tracking-tight text-pretty text-white sm:text-5xl">Student Success Stories</h2>
+      <p class="mt-2 text-lg/8 text-gray-300">See how our community is mastering Python, AWS, and Data Engineering to land dream roles.</p>
+    </div>
+    <div class="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 border-t border-gray-700 pt-10 sm:mt-16 sm:pt-16 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+      
+      <article class="flex max-w-xl flex-col items-start justify-between">
+        <div class="flex items-center gap-x-4 text-xs">
+          <span class="relative z-10 rounded-full bg-indigo-500/10 px-3 py-1.5 font-medium text-indigo-400">Data Engineering</span>
+          <div class="text-yellow-500">★★★★★</div>
+        </div>
+        <div class="group relative grow">
+          <h3 class="mt-3 text-lg/6 font-semibold text-white group-hover:text-gray-300">
+            <a href="#">
+              <span class="absolute inset-0"></span>
+              From UI UX Dev to  Data Engineer
+            </a>
+          </h3>
+          <p class="mt-5 line-clamp-4 text-sm/6 text-gray-400">"The AWS and Spark modules were game-changers. I went from struggling with basic SQL to architecting complex ETL pipelines. The hands-on labs reflect exactly what I do now at a Top-tier tech firm."</p>
+        </div>
+        <div class="relative mt-8 flex items-center gap-x-4">
+          <img src="https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Michael Foster" class="size-10 rounded-full bg-gray-800" />
+          <div class="text-sm/6">
+            <p class="font-semibold text-white">
+              Starthak Kale
+            </p>
+            <p class="text-gray-400"> Data Engineer @ Nice company</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex max-w-xl flex-col items-start justify-between">
+        <div class="flex items-center gap-x-4 text-xs">
+          <span class="relative z-10 rounded-full bg-indigo-500/10 px-3 py-1.5 font-medium text-indigo-400">Python & DS</span>
+          <div class="text-yellow-500">★★★★★</div>
+        </div>
+        <div class="group relative grow">
+          <h3 class="mt-3 text-lg/6 font-semibold text-white group-hover:text-gray-300">
+            <a href="#">
+              <span class="absolute inset-0"></span>
+              Mastered ML in weeks even though from Chemical engineering Background
+            </a>
+          </h3>
+          <p class="mt-5 line-clamp-4 text-sm/6 text-gray-400">"I never thought I could understand neural networks, but the way Python and Scikit-learn are taught here made it so intuitive. I've already automated three major reports at my current job!"</p>
+        </div>
+        <div class="relative mt-8 flex items-center gap-x-4">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Lindsay Walton" class="size-10 rounded-full bg-gray-800" />
+          <div class="text-sm/6">
+            <p class="font-semibold text-white">
+              Sanket Sapate 
+            </p>
+            <p class="text-gray-400">Machine Learning Engineer @Startup Dehli</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex max-w-xl flex-col items-start justify-between">
+        <div class="flex items-center gap-x-4 text-xs">
+          <span class="relative z-10 rounded-full bg-indigo-500/10 px-3 py-1.5 font-medium text-indigo-400">AWS Mastery</span>
+          <div class="text-yellow-500">★★★★</div>
+        </div>
+        <div class="group relative grow">
+          <h3 class="mt-3 text-lg/6 font-semibold text-white group-hover:text-gray-300">
+            <a href="#">
+              <span class="absolute inset-0"></span>
+              Cleared  Senior Data engineer role at big four !!
+            </a>
+          </h3>
+          <p class="mt-5 line-clamp-4 text-sm/6 text-gray-400">"The depth of the AWS course is incredible. It's not just about passing the exam; it's about understanding how to build scalable, cost-effective infrastructure. Highly recommended!"</p>
+        </div>
+        <div class="relative mt-8 flex items-center gap-x-4">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Tom Cook" class="size-10 rounded-full bg-gray-800" />
+          <div class="text-sm/6">
+            <p class="font-semibold text-white">
+              Achal Kavitkar
+            </p>
+            <p class="text-gray-400">Senior Data Engineer @JP Morgan & @EY group</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+    {% endblock %}
+</body>
+<footer class="bg-[#0b1120] text-gray-400 py-12 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+    
+    <div class="lg:col-span-2">
+      <div class="flex items-center mb-4">
+        <div class="bg-indigo-500 w-8 h-8 rounded-md flex items-center justify-center mr-2">
+          <span class="text-white font-bold">~</span>
+        </div>
+        <span class="text-white font-semibold text-xl">BrandName</span>
+      </div>
+      <p class="text-sm leading-relaxed max-w-xs mb-6">
+        Making the world a better place through constructing elegant hierarchies.
+      </p>
+      <div class="flex space-x-5 text-gray-500">
+        <a href="#" class="hover:text-white"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-github"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Solutions</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-white transition">Marketing</a></li>
+        <li><a href="#" class="hover:text-white transition">Analytics</a></li>
+        <li><a href="#" class="hover:text-white transition">Automation</a></li>
+        <li><a href="#" class="hover:text-white transition">Commerce</a></li>
+        <li><a href="#" class="hover:text-white transition">Insights</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Support</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-white transition">Submit ticket</a></li>
+        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+        <li><a href="#" class="hover:text-white transition">Guides</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-white transition">About</a></li>
+        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+        <li><a href="#" class="hover:text-white transition">Jobs</a></li>
+        <li><a href="#" class="hover:text-white transition">Press</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-gray-800 text-xs">
+    <p>&copy; 2026 Your Company, Inc. All rights reserved.</p>
+  </div>
+</footer>
+</html>
