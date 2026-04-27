@@ -1,6 +1,6 @@
 {% extends "index.html" %}
 {% block content %}
-
+ {% load static %}
 <div class="bg-[#0f0f0f] min-h-screen text-white p-4 md:p-8">
   <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row gap-8">
     
@@ -61,10 +61,11 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
         
         {% for course in course_data %}
+        
         <div class="group relative bg-[#1a1a1a] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 hover:border-blue-500/30">
-          
+       
           <div class="relative aspect-video overflow-hidden">
-            <img src="{{course.thumbnail}}" alt="Course Thumbnail" 
+            <img  src="{%static 'technology.png' %}"   alt="Course Thumbnail" 
                  class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500" />
             
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
@@ -90,6 +91,9 @@
 
             <p class="text-xs text-gray-400 line-clamp-2 mb-4">
               {{course.description}}
+              {{course.thumbnail}}
+       
+              <a href={{course.notes_pdf}}>Notes PDF</a>
             </p>
 
             <div class="flex items-center justify-between border-t border-white/5 pt-4">

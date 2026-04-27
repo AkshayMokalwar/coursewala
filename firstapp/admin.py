@@ -38,6 +38,7 @@ class LiveSessionAdmin(admin.ModelAdmin):
     list_filter = ('is_free', 'scheduled_at', 'instructor')
     search_fields = ('title', 'instructor__username')
 
+
 # 5. Transaction Admin: Audit-friendly read-only view
 @admin.register(Transaction)
 class TransactionAdmin(admin.ModelAdmin):
