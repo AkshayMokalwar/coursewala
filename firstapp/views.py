@@ -24,11 +24,21 @@ def courses(request):
         print(request.GET)
         course_data=Course.objects.all()
         print(course_data)
-        return render(request,"courses.html",{"course_data":course_data})
+        live_data=LiveSession.objects.all()
+        print(course_data)
+        return render(request,"courses.html",{"course_data":course_data,"live_data":live_data})
     elif request.method == "POST":
+        type = request.POST.get('type')
         course_id = request.POST.get('course_id')
-        selected_course = Course.objects.filter(id=course_id).first()
-        return render(request, 'detailedview.html', {'course_data': courses,'selected_course': selected_course})
+        live_sessions_id = request.POST.get('live_sessions_id')
+        if type == 'c':
+            # courses = Course.objects.filter(id=course_id).first()
+            selected_course = Course.objects.filter(id=course_id).first()
+        elif type == 'l':
+            # courses = Course.objects.filter(id=course_id).first()
+            selected_course = LiveSession.objects.filter(id=live_sessions_id).first()
+
+        return render(request, 'detailedview.html', {'course_data': courses,'selected_course': selected_course,'type':type})
 
 # registration
 def registration(request):

@@ -35,6 +35,7 @@ class Course(models.Model):
     description = models.TextField()
     # New Field: Stores a list of learning objectives
     # Example: ["Advanced SQL", "Production-ready Orchestration"]
+    skills = models.JSONField(default=list, help_text="Enter a list of skill the student will learn")
     learning_outcomes = models.JSONField(default=list, help_text="Enter a list of what the student will learn")
     price = models.DecimalField(max_digits=10, decimal_places=2)
     instructor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='authored_courses')
@@ -42,6 +43,7 @@ class Course(models.Model):
     notes_pdf = models.FileField(upload_to=get_notes_upload_path)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    is_free = models.BooleanField(default=False)
     
     def __str__(self):
         return self.title
@@ -51,13 +53,16 @@ class LiveSession(models.Model):
     instructor = models.ForeignKey(User, on_delete=models.CASCADE)
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
+    skills = models.JSONField(default=list, help_text="Enter a list of skill the student will learn")
+    learning_outcomes = models.JSONField(default=list, help_text="Enter a list of what the student will learn")
     scheduled_at = models.DateTimeField()
     seats_available = models.PositiveIntegerField(default=50)
     is_free = models.BooleanField(default=False)
-    
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
+    notes_pdf = models.FileField(upload_to=get_notes_upload_path)
     # Prerequisite: Link to another course
     prerequisite_course = models.ForeignKey(Course, on_delete=models.SET_NULL, null=True, blank=True, related_name='advanced_sessions')
-
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
