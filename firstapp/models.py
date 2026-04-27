@@ -33,13 +33,16 @@ class User(AbstractUser):
 class Course(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
+    # New Field: Stores a list of learning objectives
+    # Example: ["Advanced SQL", "Production-ready Orchestration"]
+    learning_outcomes = models.JSONField(default=list, help_text="Enter a list of what the student will learn")
     price = models.DecimalField(max_digits=10, decimal_places=2)
     instructor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='authored_courses')
     thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
     notes_pdf = models.FileField(upload_to=get_notes_upload_path)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
+    
     def __str__(self):
         return self.title
 

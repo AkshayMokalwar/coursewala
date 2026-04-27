@@ -25,10 +25,10 @@ def courses(request):
         course_data=Course.objects.all()
         print(course_data)
         return render(request,"courses.html",{"course_data":course_data})
-
     elif request.method == "POST":
-        print(request.POST)
-    return render(request,"courses.html")
+        course_id = request.POST.get('course_id')
+        selected_course = Course.objects.filter(id=course_id).first()
+        return render(request, 'detailedview.html', {'course_data': courses,'selected_course': selected_course})
 
 # registration
 def registration(request):

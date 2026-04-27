@@ -1,10 +1,11 @@
 {% extends "index.html" %}
 {% block content %}
- {% load static %}
+{% load static %}
 <div class="bg-[#0f0f0f] min-h-screen text-white p-4 md:p-8">
   <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row gap-8">
     
-    <aside class="w-full md:w-64 flex-shrink-0 space-y-6">
+    
+<aside class="w-full md:w-64 flex-shrink-0 space-y-6">
       <div class="sticky top-8 bg-[#1a1a1a] p-5 rounded-2xl border border-white/5 shadow-xl">
         <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
           <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
@@ -57,65 +58,45 @@
     </aside>
 
     <main class="flex-grow">
+<div class="bg-[#0f0f0f] min-h-screen text-white p-4 md:p-8">
+  <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row gap-8">
+    
+  
+
+    <main class="flex-grow">
+      
+    
       {% if course_data %}
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-        
         {% for course in course_data %}
         <div class="group relative bg-[#1a1a1a] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 hover:border-blue-500/30">
-         
+          
           <div class="relative aspect-video overflow-hidden">
-            <img src="{% static course.thumbnail|cut:'static/' %}" alt="Course Thumbnail" 
-                 class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500" />
+            <img src="{% static course.thumbnail|cut:'static/' %}" alt="Thumbnail" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500" />
             
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <button class="w-full bg-white text-black font-bold py-2 rounded-lg text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            <form method="POST" class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              {% csrf_token %}
+              <input type="hidden" name="course_id" value="{{ course.id }}">
+              <button type="submit" class="w-full bg-white text-black font-bold py-2 rounded-lg text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                 Preview Course
               </button>
-            </div>
-            
-            <span class="absolute top-3 right-3 bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
-              BEST SELLER
-            </span>
+            </form>
           </div>
 
           <div class="p-5">
-            <div class="flex items-start justify-between gap-4 mb-3">
-              <h3 class="text-md font-bold leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-blue-400">
-                {{course.title}}
-              </h3>
-              <div class="bg-green-500/10 text-green-500 px-2 py-1 rounded text-xs font-bold self-start">
-                ${{course.price}}
-              </div>
-            </div>
-
-            <p class="text-xs text-gray-400 line-clamp-2 mb-4">
-              {{course.description}}
-             
-              <a href="{% static course.notes_pdf|cut:'static/' %}" target="_blank"
-              >Notes PDF</a>
-            </p>
-
-            <div class="flex items-center justify-between border-t border-white/5 pt-4">
-              <div class="flex items-center gap-2">
-                <img src="{% static course.instructor.profile_pic|cut:'static/' %}" class="w-6 h-6 rounded-full object-cover border border-white/10" alt="Instructor" />
-                <span class="text-[11px] text-gray-300 font-medium">{{course.instructor}}</span>
-              </div>
-              <div class="text-[10px] text-gray-500 italic">
-                {{course.created_at}}
-              </div>
-            </div>
+            <h3 class="text-md font-bold">{{course.title}}</h3>
           </div>
         </div>
         {% endfor %}
-
       </div>
+
       {% else %}
       <div class="text-center py-20 bg-[#1a1a1a] rounded-3xl border border-dashed border-white/10">
-        <p class="text-gray-500">No courses found matching your criteria.</p>
+        <p class="text-gray-500">No courses found.</p>
       </div>
       {% endif %}
+
     </main>
   </div>
 </div>
-
 {% endblock %}
