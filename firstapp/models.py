@@ -5,6 +5,7 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
 import os
+from django.db.models import Sum
 
 def get_notes_upload_path(instance, filename):
     return os.path.join('static', 'notes', timezone.now().strftime('%Y/%m/%d'), filename)
@@ -48,6 +49,55 @@ class Course(models.Model):
     def __str__(self):
         return self.title
 
+class Module(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='modules')
+    title = models.CharField(max_length=255)
+    order = models.PositiveIntegerField(default=0) # Controls display sequence
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.course.title} - {self.title}"
+
+    @property
+    def total_duration(self):
+        """Returns the sum of all lesson durations in seconds."""
+        return self.lessons.aggregate(total=Sum('duration_seconds'))['total'] or 0
+
+    def total_duration_display(self):
+        """Optional: Returns a human-readable string (MM:SS)"""
+        minutes, seconds = divmod(self.total_duration, 60)
+        return f"{minutes}m {seconds}s"
+
+class Lesson(models.Model):
+    CONTENT_TYPES = (
+        ('video', 'Video'),
+        ('article', 'Article'),
+        ('quiz', 'Quiz'),
+    )
+    module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name='lessons')
+    title = models.CharField(max_length=255)
+    content_type = models.CharField(max_length=10, choices=CONTENT_TYPES)
+    video_url = models.URLField(blank=True, null=True) # For external hosting like Vimeo/AWS
+    body_text = models.TextField(blank=True) # For article-based lessons
+    duration_seconds = models.PositiveIntegerField(default=0)
+    order = models.PositiveIntegerField(default=0)
+    is_preview = models.BooleanField(default=False) # If True, student can see it before buying
+
+    class Meta:
+        ordering = ['order']
+
+class Resource(models.Model):
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='resources')
+    file = models.FileField(upload_to='lesson_resources/')
+    title = models.CharField(max_length=255) # e.g., "Cheat Sheet PDF"
+    
+    def __str__(self):
+        return self.title
+
+
+
 # --- LIVE SESSIONS ---
 class LiveSession(models.Model):
     instructor = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -62,6 +112,8 @@ class LiveSession(models.Model):
     thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
     notes_pdf = models.FileField(upload_to=get_notes_upload_path)
     # Prerequisite: Link to another course
+    meeting_url = models.TextField(blank=True)
+    duration = models.IntegerField(default=30)
     prerequisite_course = models.ForeignKey(Course, on_delete=models.SET_NULL, null=True, blank=True, related_name='advanced_sessions')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

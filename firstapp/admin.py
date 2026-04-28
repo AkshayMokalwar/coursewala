@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 ###
-from .models import Course, LiveSession, Transaction, User, SubscriptionDetail
+from .models import Course, LiveSession, Transaction, User, SubscriptionDetail ,Module, Lesson, Resource
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
@@ -51,3 +51,15 @@ class TransactionAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False # Transactions should only be created via code, not manual entry
+
+@admin.register(Module)
+class ModuleAdmin(admin.ModelAdmin):
+    list_display = ('course', 'title', 'order')
+
+@admin.register(Lesson)
+class LessonAdmin(admin.ModelAdmin):
+    list_display = ('module', 'title', 'content_type', 'duration_seconds', 'order', 'is_preview')
+
+@admin.register(Resource)
+class ResourceAdmin(admin.ModelAdmin):
+    list_display = ('lesson', 'title')
