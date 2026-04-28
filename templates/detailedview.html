@@ -99,8 +99,7 @@
                        
                     </div>
                 </div>
-
-            <!--  -->
+            <!-- Modules & lesson -->
             {% if modules %}
             {% for module in modules %}
             <section class="space-y-8">
@@ -117,11 +116,16 @@
                 <ul class="mt-4">
                     {% for lesson in module.lessons.all %}
                         <li class="text-gray-300">{{ lesson.title }} - {{ lesson.duration_seconds }}s</li>
+                        <li>{{lesson.video_url}}</li>
+                        <li>{{lesson.video_url}}</li>
+                        <li>{{lesson.content_type}}</li>
+                        <li>{{lesson.is_preview}}</li>
                     {% endfor %}
                 </ul>
             </section>
             {% endfor %}
             {% endif %}
+        </div>
 
             <div class="lg:col-span-1">
                 <div class="sticky top-10 bg-[#1a1a1a] rounded-3xl border border-white/10 p-8 shadow-2xl shadow-black/50">

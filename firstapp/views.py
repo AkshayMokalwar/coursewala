@@ -40,23 +40,12 @@ def courses(request):
         if type == 'c':
             # courses = Course.objects.filter(id=course_id).first()
             selected_course = Course.objects.filter(id=course_id).first()
-            # The[] QuerySet value for an exact lookup must be limited to one result using slicing.
-            data=dict()
-            # module=Module.objects.filter(course=selected_course)
-            # for module_data in module:
-            #     lesson_data=Lesson.objects.filter(module=module_data)
-            #     data[module_data.title]={"module":module_data,"lesson":lesson_data}
-            # print(data)
             modules = Module.objects.filter(course=selected_course).prefetch_related('lessons')
-                
-                
         elif type == 'l':
-
             # courses = Course.objects.filter(id=course_id).first()
             selected_course = LiveSession.objects.filter(id=live_sessions_id).first()
-            module_data=None
-            lesson_data=None
-
+            modules = False
+           
         return render(request, 'detailedview.html', {'course_data': courses,'selected_course': selected_course,'type':type,'modules':modules})
 # registration
 def registration(request):
