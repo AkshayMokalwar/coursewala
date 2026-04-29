@@ -7,29 +7,27 @@
         
         {% if selected_course %}
         <nav class="flex mb-8 text-sm text-gray-500">
-            <a href="/" class="hover:text-blue-400 transition-colors">Courses</a>
+            <a href="/courses" class="hover:text-blue-400 transition-colors">Courses</a>
             <span class="mx-2">/</span>
            
             <span class="text-blue-500 font-medium">{{ selected_course.title }}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            
             <div class="lg:col-span-2 space-y-8">
-                
-                <div class="relative group rounded-3xl overflow-hidden bg-[#1a1a1a] border border-white/5 shadow-2xl">
-                    <div class="aspect-video w-full overflow-hidden">
-                        <img src="{% static selected_course.thumbnail|cut:'static/' %}" 
-                             alt="{{ selected_course.title }}" 
-                             class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 opacity-90" />
-                        
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all">
-                            <button class="bg-[#2563eb] hover:bg-[#3b82f6] text-white p-6 rounded-full shadow-lg shadow-blue-600/40 transition-all hover:scale-110">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                        </div>
+                <div class="max-w-4xl mx-auto my-8 px-4">
+                    <div class="relative overflow-hidden rounded-xl bg-black shadow-2xl aspect-video">
+                        <video 
+                            controls 
+                            class="w-full h-full object-cover"
+                            poster="{{ selected_course.thumbnail.url }}"
+                        >
+                            <source src="{{ selected_course.trailer.url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
                 </div>
+
 
                 <div class="space-y-4">
                     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">{{ selected_course.title }}</h1>
@@ -113,15 +111,29 @@
                     </h2>
                 </div>
 
-                <ul class="mt-4">
                     {% for lesson in module.lessons.all %}
+                    <ul class="mt-4">
                         <li class="text-gray-300">{{ lesson.title }} - {{ lesson.duration_seconds }}s</li>
-                        <li>{{lesson.video_url}}</li>
-                        <li>{{lesson.video_url}}</li>
-                        <li>{{lesson.content_type}}</li>
-                        <li>{{lesson.is_preview}}</li>
+                        <div class="max-w-4xl mx-auto my-8 px-4">
+                            <div class="relative overflow-hidden rounded-xl bg-black shadow-2xl aspect-video">
+                                <video 
+                                    controls 
+                                    class="w-full h-full object-cover"
+                                    poster="{{ lesson.thumbnail.url }}"
+                                >
+                                    <source src="{{ lesson.video.url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        
+                            <div class="mt-4">
+                                <h1 class="text-2xl font-bold text-gray-800">{{ lesson.title }}</h1>
+                                <p class="text-gray-600 mt-2">{{ lesson.description }}</p>
+                            </div>
+                        </div>
+                    </ul> 
                     {% endfor %}
-                </ul>
+                
             </section>
             {% endfor %}
             {% endif %}

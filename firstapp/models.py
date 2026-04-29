@@ -10,6 +10,12 @@ from django.db.models import Sum
 def get_notes_upload_path(instance, filename):
     return os.path.join('static', 'notes', timezone.now().strftime('%Y/%m/%d'), filename)
 
+def get_course_trailer_upload_path(instance, filename):
+    return os.path.join('static', 'course_trailer', timezone.now().strftime('%Y/%m/%d'), filename)
+
+def get_course_video_upload_path(instance, filename):
+    return os.path.join('static', 'course_video', timezone.now().strftime('%Y/%m/%d'), filename)
+
 class User(AbstractUser):
     SUBSCRIPTION_CHOICES = [
         ('none', 'No Subscription'),
@@ -41,6 +47,7 @@ class Course(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2)
     instructor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='authored_courses')
     thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
+    trailer = models.FileField(upload_to=get_course_trailer_upload_path)
     notes_pdf = models.FileField(upload_to=get_notes_upload_path)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -79,7 +86,8 @@ class Lesson(models.Model):
     module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name='lessons')
     title = models.CharField(max_length=255)
     content_type = models.CharField(max_length=10, choices=CONTENT_TYPES)
-    video_url = models.URLField(blank=True, null=True) # For external hosting like Vimeo/AWS
+    thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
+    video= models.FileField(upload_to=get_course_video_upload_path)
     body_text = models.TextField(blank=True) # For article-based lessons
     duration_seconds = models.PositiveIntegerField(default=0)
     order = models.PositiveIntegerField(default=0)
