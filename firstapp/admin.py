@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 ###
-from .models import Course, LiveSession, Transaction, User ,Module, Lesson, Resource,SubscriptionPlan
+from .models import Course, LiveSession, Transaction, User ,Module, Lesson, Resource,SubscriptionPlan,UserAccess
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
@@ -54,5 +54,9 @@ class ResourceAdmin(admin.ModelAdmin):
     list_display = ('lesson', 'title')
 
 @admin.register(SubscriptionPlan)
-class SubscriptionPlanResourceAdmin(admin.ModelAdmin):
+class SubscriptionPlanAdmin(admin.ModelAdmin):
     list_display = ('plan_name', 'created_at')
+
+@admin.register(UserAccess)
+class UserAccessAdmin(admin.ModelAdmin):
+    list_display = ('user', 'starts_at')

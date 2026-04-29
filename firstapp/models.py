@@ -87,6 +87,31 @@ class Course(models.Model):
             return self.original_price - discount_amount-1
         
         return self.original_price
+    
+    @property
+    def sales_end_in(self):
+        """
+        Returns countdown only if the sale is ending within the next hour.
+        Otherwise, returns an empty string.
+        """
+        if not self.is_sale_active or not self.sale_end_date:
+            return ""
+
+        now = timezone.now()
+        time_diff = self.sale_end_date - now
+        total_seconds = time_diff.total_seconds()
+
+        # Logic: Only show if within the last hour (3600 seconds) 
+        # but still in the future (> 0)
+        if 0 < total_seconds <= 3600:
+            minutes = int(total_seconds // 60)
+            seconds = int(total_seconds % 60)
+            
+            # Using 02d to keep it clean (e.g., 05:09 remaining)
+            return f"{minutes:02d} min {seconds:02d} sec remaining to end sale !!!"
+
+        return ""
+
 
 class Module(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='modules')
@@ -268,3 +293,36 @@ class UserAccess(models.Model):
 
     class Meta:
         verbose_name_plural = "User Access Permissions"
+    @staticmethod
+    def has_access(user, course_id):
+        """
+        Static method to check if a user has access to a specific course.
+        """
+        if not user.is_authenticated:
+            return False
+            
+        now = timezone.now()
+        
+        # 1. Check for Active All-Access Subscription
+        all_access = UserAccess.objects.filter(
+            user=user,
+            access_type='ALL_ACCESS',
+            is_active=True
+        ).filter(
+            models.Q(expires_at__gt=now) | models.Q(expires_at__isnull=True)
+        ).exists()
+        
+        if all_access:
+            return False
+
+        # 2. Check for Single Course Purchase
+        single_access = UserAccess.objects.filter(
+            user=user,
+            access_type='SINGLE',
+            course_id=course_id,
+            is_active=True
+        ).filter(
+            models.Q(expires_at__gt=now) | models.Q(expires_at__isnull=True)
+        ).exists()
+
+        return single_access
