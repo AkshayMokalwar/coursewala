@@ -6,6 +6,8 @@ from django.dispatch import receiver
 from django.utils import timezone
 import os
 from django.db.models import Sum
+from decimal import Decimal
+import uuid
 
 def get_notes_upload_path(instance, filename):
     return os.path.join('static', 'notes', timezone.now().strftime('%Y/%m/%d'), filename)
@@ -45,6 +47,10 @@ class Course(models.Model):
     skills = models.JSONField(default=list, help_text="Enter a list of skill the student will learn")
     learning_outcomes = models.JSONField(default=list, help_text="Enter a list of what the student will learn")
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    original_price = models.DecimalField(max_digits=10, decimal_places=2)
+    discount_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0) # e.g., 10.00 for 10%
+    is_sale_active = models.BooleanField(default=False)
+    sale_end_date = models.DateTimeField(null=True, blank=True)
     instructor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='authored_courses')
     thumbnail = models.ImageField(upload_to='static/course_thumbnails/')
     trailer = models.FileField(upload_to=get_course_trailer_upload_path)
@@ -55,6 +61,32 @@ class Course(models.Model):
     
     def __str__(self):
         return self.title
+    def save(self, *args, **kwargs):
+        """
+        Cleanup logic: If sale is inactive, force percentage to 0 
+        and clear the end date.
+        """
+        if not self.is_sale_active:
+            self.discount_percentage = Decimal('0.00')
+            self.sale_end_date = None
+        super().save(*args, **kwargs)
+
+    @property
+    def current_price(self):
+        """
+        Logic to calculate price based on sale status and expiration date.
+        """
+        # Auto-expire sale if the date has passed
+        sale_is_valid = self.is_sale_active
+        if self.is_sale_active and self.sale_end_date:
+            if timezone.now() > self.sale_end_date:
+                sale_is_valid = False
+
+        if sale_is_valid and self.discount_percentage > 0:
+            discount_amount = self.discount_percentage* self.original_price//100
+            return self.original_price - discount_amount-1
+        
+        return self.original_price
 
 class Module(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='modules')
@@ -143,12 +175,96 @@ class Transaction(models.Model):
     def __str__(self):
         return f"{self.transaction_id} - {self.status}"
 
-class SubscriptionDetail(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    plan_type = models.CharField(max_length=20, choices=User.SUBSCRIPTION_CHOICES)
-    start_date = models.DateTimeField(auto_now_add=True)
-    end_date = models.DateTimeField()
-    transaction = models.OneToOneField(Transaction, on_delete=models.CASCADE)
+class SubscriptionPlan(models.Model):
+    plan_name = models.CharField(max_length=50)
+    plan_description = models.TextField(blank=True)
+    key_feature = models.JSONField(default=list, help_text="Enter a list of key feature in the plan")
+    original_price = models.DecimalField(max_digits=10, decimal_places=2)
+    discount_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0) # e.g., 10.00 for 10%
+    is_sale_active = models.BooleanField(default=False)
+    sale_end_date = models.DateTimeField(null=True, blank=True)
+    duration_days = models.IntegerField()
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        """
+        Cleanup logic: If sale is inactive, force percentage to 0 
+        and clear the end date.
+        """
+        if not self.is_sale_active:
+            self.discount_percentage = Decimal('0.00')
+            self.sale_end_date = None
+        super().save(*args, **kwargs)
+
+    @property
+    def current_price(self):
+        """
+        Logic to calculate price based on sale status and expiration date.
+        """
+        # Auto-expire sale if the date has passed
+        sale_is_valid = self.is_sale_active
+        if self.is_sale_active and self.sale_end_date:
+            if timezone.now() > self.sale_end_date:
+                sale_is_valid = False
+
+        if sale_is_valid and self.discount_percentage > 0:
+            discount_amount = self.discount_percentage* self.original_price//100
+            return self.original_price - discount_amount-1
+        
+        return self.original_price
 
     def __str__(self):
-        return f"{self.user.username} - {self.plan_type}"
+        return f"{self.plan_name} - Current Price: ₹{self.current_price}"
+
+class Order(models.Model):
+    """
+    Initial intent to buy. Tracks what they want before payment is confirmed.
+    """
+    ITEM_TYPES = (
+        ('COURSE', 'Individual Course'),
+        ('LIVE', 'Live Session'),
+        ('SUBSCRIPTION', 'Full Subscription Plan'),
+    )
+    
+    STATUS_CHOICES = (
+        ('PENDING', 'Pending'),
+        ('SUCCESS', 'Success'),
+        ('FAILED', 'Failed'),
+    )
+
+    order_id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    item_type = models.CharField(max_length=20, choices=ITEM_TYPES)
+    
+    # Generic foreign key logic or simple ID storage
+    # If item_type is 'COURSE', this is the Course ID. 
+    # If 'SUBSCRIPTION', this is the SubscriptionPlan ID.
+    target_item_id = models.IntegerField() 
+    
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='PENDING')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class UserAccess(models.Model):
+    """
+    The 'Permission' table. Check this to see if a user can view content.
+    """
+    ACCESS_TYPES = (
+        ('SINGLE', 'Single Course/Session'),
+        ('ALL_ACCESS', 'Full Subscription'),
+    )
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    access_type = models.CharField(max_length=20, choices=ACCESS_TYPES)
+    
+    # Nullable if access_type is 'ALL_ACCESS'
+    course_id = models.IntegerField(null=True, blank=True) 
+    
+    starts_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True) # Null for lifetime
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name_plural = "User Access Permissions"

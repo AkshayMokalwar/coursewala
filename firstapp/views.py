@@ -15,8 +15,13 @@ def Dashboard(request):
     return render(request,"Dashboard.html")
 
 # services
-def services(request):
-    return render(request,"services.html")
+def subscription(request):
+    if request.method == "GET":
+        subscription_data=SubscriptionPlan.objects.all()
+        return render(request,"subscription.html",{"subscription_data":subscription_data})
+    elif request.method == "POST":
+        type = request.POST.get('type')
+    return render(request,"subscription.html")
 
 # courses
 def courses(request):

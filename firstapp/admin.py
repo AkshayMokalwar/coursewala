@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 ###
-from .models import Course, LiveSession, Transaction, User, SubscriptionDetail ,Module, Lesson, Resource
+from .models import Course, LiveSession, Transaction, User ,Module, Lesson, Resource,SubscriptionPlan
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
@@ -19,17 +19,6 @@ class CustomUserAdmin(UserAdmin):
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
     list_display = ('title', 'instructor', 'price')
-# 3. Subscription Admin: Track active plans
-@admin.register(SubscriptionDetail)
-class SubscriptionAdmin(admin.ModelAdmin):
-    list_display = ('user', 'plan_type', 'start_date', 'end_date', 'is_active')
-    list_filter = ('plan_type', 'start_date')
-    search_fields = ('user__username',)
-
-    def is_active(self, obj):
-        from django.utils import timezone
-        return obj.end_date > timezone.now()
-    is_active.boolean = True  # Shows a green check/red cross icon
 
 # 4. Live Session Admin: Track seats and prerequisites
 @admin.register(LiveSession)
@@ -63,3 +52,7 @@ class LessonAdmin(admin.ModelAdmin):
 @admin.register(Resource)
 class ResourceAdmin(admin.ModelAdmin):
     list_display = ('lesson', 'title')
+
+@admin.register(SubscriptionPlan)
+class SubscriptionPlanResourceAdmin(admin.ModelAdmin):
+    list_display = ('plan_name', 'created_at')

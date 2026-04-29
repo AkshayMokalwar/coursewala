@@ -150,8 +150,79 @@
 </ol>
     {% else %}
     {% endif %}
+
 </div>
+   
+
+
+{% else %}
+{% endif %}
+
+<!-- Purchased or not panel -->
+ 
+        <div class="lg:col-span-1">
+          
+                <div class="sticky top-10 bg-[#1a1a1a] rounded-3xl border border-white/10 p-8 shadow-2xl shadow-black/50">
+                    <div class="space-y-6">
+                        <div class="flex items-baseline gap-2">
+                        
+                        {%if not selected_course.is_free %}
+
+                            <span class="text-4xl font-bold text-white">₹{{ selected_course.current_price }}</span>
+                            <span class="text-gray-500 line-through text-lg">₹{{ selected_course.original_price }}</span>
+                        {%else%}
+                            <span class="text-4xl font-bold text-white">₹0 Free</span>
+                            <span class="text-gray-500 line-through text-lg">₹1,999</span>
+                        {%endif%}
+                        </div>
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="course_id" value="{{ selected_course.id }}">
+                            <button type="submit" class="w-full py-4 px-6 bg-[#2563eb] hover:bg-[#3b82f6] text-white font-bold rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-blue-900/20">
+                                Enroll Now
+                            </button>
+                        </form>
+
+                        <div class="space-y-4 pt-6 border-t border-white/5">
+                            <h4 class="font-bold text-xs uppercase tracking-widest text-gray-500">Course Includes:</h4>
+                            <ul class="space-y-3 text-sm text-gray-300">
+
+                                {%for outcome in selected_course.learning_outcomes%}
+                                <li class="flex items-center"><span class="mr-3 text-[#2563eb]">✦</span>{{outcome}}</li>
+                                {%endfor%}
+                                
+                            </ul>
+                        </div>
+                        
+                        <button class="w-full text-center text-xs text-gray-500 hover:text-white transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                            Share this course
+                        </button>
+                    </div>
+        </div>
+    </div>
+    
+<!-- Purchased or not panel end here  -->
+        
+    </div>
+
+    </div></div>
+
     <script>
+        function pauseOthers(currentVideo) {
+            // Find all video elements on the page
+            const allVideos = document.querySelectorAll('video');
+            
+            allVideos.forEach(video => {
+                // If the video is not the one that just started playing, pause it
+                if (video !== currentVideo) {
+                    video.pause();
+                }
+            });
+        }
+    </script>
+     <script>
         document.querySelectorAll('.video-container').forEach(container => {
             const video = container.querySelector('.main-video');
             const overlay = container.querySelector('.overlay-play');
@@ -211,71 +282,6 @@
         document.addEventListener('contextmenu', e => {
             if (e.target.tagName === 'VIDEO') e.preventDefault();
         });
-    </script>
-
-                </div>
-
-               
-
-            {% else %}
-            {% endif %}
-        </div>
-        <div class="lg:col-span-1">
-          
-                <div class="sticky top-10 bg-[#1a1a1a] rounded-3xl border border-white/10 p-8 shadow-2xl shadow-black/50">
-                    <div class="space-y-6">
-                        <div class="flex items-baseline gap-2">
-                        
-                        {%if not selected_course.is_free %}
-
-                            <span class="text-4xl font-bold text-white">₹{{ selected_course.price }}</span>
-                            <span class="text-gray-500 line-through text-lg">₹1,999</span>
-                        {%else%}
-                            <span class="text-4xl font-bold text-white">₹0 Free</span>
-                            <span class="text-gray-500 line-through text-lg">₹1,999</span>
-                        {%endif%}
-                        </div>
-
-                        <form method="POST">
-                            {% csrf_token %}
-                            <input type="hidden" name="course_id" value="{{ selected_course.id }}">
-                            <button type="submit" class="w-full py-4 px-6 bg-[#2563eb] hover:bg-[#3b82f6] text-white font-bold rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-blue-900/20">
-                                Enroll Now
-                            </button>
-                        </form>
-
-                        <div class="space-y-4 pt-6 border-t border-white/5">
-                            <h4 class="font-bold text-xs uppercase tracking-widest text-gray-500">Course Includes:</h4>
-                            <ul class="space-y-3 text-sm text-gray-300">
-                                <li class="flex items-center"><span class="mr-3 text-[#2563eb]">✦</span> Lifetime access</li>
-                                <li class="flex items-center"><span class="mr-3 text-[#2563eb]">✦</span> Hands-on projects</li>
-                                <li class="flex items-center"><span class="mr-3 text-[#2563eb]">✦</span> Certificate of completion</li>
-                                <li class="flex items-center"><span class="mr-3 text-[#2563eb]">✦</span> Community Support</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="w-full text-center text-xs text-gray-500 hover:text-white transition-colors flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-                            Share this course
-                        </button>
-                    </div>
-        </div>
-    </div>
-        
-    </div>
-
-    <script>
-        function pauseOthers(currentVideo) {
-            // Find all video elements on the page
-            const allVideos = document.querySelectorAll('video');
-            
-            allVideos.forEach(video => {
-                // If the video is not the one that just started playing, pause it
-                if (video !== currentVideo) {
-                    video.pause();
-                }
-            });
-        }
     </script>
 
 
